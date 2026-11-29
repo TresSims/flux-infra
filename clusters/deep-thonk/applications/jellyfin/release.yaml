@@ -42,7 +42,12 @@ spec:
         mountPath: /mnt/jellyin-movies
       - name: jellyfin-tv
         mountPath: /mnt/jellyin-tv
+    # The iSCSI config volume is RWO, so the old pod must release it first.
+    deploymentStrategy:
+      type: Recreate
     persistence:
+      config:
+        existingClaim: jellyfin-config-iscsi
       media:
         enabled: false
     metrics:

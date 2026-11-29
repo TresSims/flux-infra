@@ -1,0 +1,11 @@
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: qnap-iscsi
+provisioner: csi.trident.qnap.io
+parameters:
+  selector: "performance=StoragePool1"
+  fsType: "ext4"
+reclaimPolicy: Retain
+allowVolumeExpansion: true
