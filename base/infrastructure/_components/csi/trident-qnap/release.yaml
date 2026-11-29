@@ -1,0 +1,21 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: trident
+  namespace: trident
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: ./Helm/trident
+      reconciliationStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: qnap-csi-helm
+        namespace: trident
+      interval: 10m
+  valuesFrom:
+    - kind: ConfigMap
+      name: trident-cluster-values
+      optional: true

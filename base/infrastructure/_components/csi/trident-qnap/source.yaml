@@ -1,0 +1,12 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: qnap-csi-helm
+  namespace: trident
+spec:
+  interval: 1m0s
+  # yamllint disable-line rule:line-length
+  url: https://github.com/qnap-dev/QNAP-CSI-PlugIn.git
+  ref:
+    tag: v1.6.3
