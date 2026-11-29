@@ -7,5 +7,5 @@ metadata:
 spec:
   chartRef:
     kind: OCIRepository
-    name: technitium-helm
+    name: keycloak-helm
   interval: 10m
