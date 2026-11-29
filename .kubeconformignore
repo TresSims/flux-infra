@@ -5,3 +5,6 @@
 .*github.*
 
 renovate.json
+
+# QNap trident backend (CRD not supported)
+.*trident/backend.yaml
