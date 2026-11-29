@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: ./Helm/trident
-      reconciliationStrategy: Revision
+      reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: qnap-csi-helm
