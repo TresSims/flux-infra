@@ -17,7 +17,7 @@ spec:
       interval: 10m
   values:
     securityContext:
-      priveleged: true
+      privileged: true
     ingress:
       enabled: true
       className: traefik
