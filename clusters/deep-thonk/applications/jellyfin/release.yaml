@@ -18,6 +18,9 @@ spec:
   values:
     securityContext:
       privileged: true
+    resources:
+      limits:
+        nvidia.com/gpu: 1
     ingress:
       enabled: true
       className: traefik
