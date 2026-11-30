@@ -18,3 +18,4 @@ spec:
     - "../../base/infrastructure/_components/csi/nfs-csi"
     - "../../base/infrastructure/_components/csi/trident-qnap"
     - "../../base/infrastructure/_components/metallb"
+    - "../../base/infrastructure/_components/nvidia-device-plugin"

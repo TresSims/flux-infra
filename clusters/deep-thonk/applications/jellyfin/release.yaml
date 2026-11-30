@@ -16,6 +16,7 @@ spec:
         namespace: jellyfin
       interval: 10m
   values:
+    runtimeClassName: nvidia
     securityContext:
       privileged: true
     resources:
