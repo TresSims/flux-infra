@@ -16,6 +16,8 @@ spec:
         namespace: jellyfin
       interval: 10m
   values:
+    securityContext:
+      priveleged: true
     ingress:
       enabled: true
       className: traefik
@@ -37,11 +39,16 @@ spec:
       - name: jellyfin-tv
         persistentVolumeClaim:
           claimName: jellyfin-tv
+      - name: dri
+        hostPath:
+          path: /dev/dri
     volumeMounts:
       - name: jellyfin-movies
         mountPath: /mnt/jellyin-movies
       - name: jellyfin-tv
         mountPath: /mnt/jellyin-tv
+      - name: dri
+        mountPath: /dev/dri
     # The iSCSI config volume is RWO, so the old pod must release it first.
     deploymentStrategy:
       type: Recreate
