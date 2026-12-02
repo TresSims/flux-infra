@@ -19,5 +19,4 @@ spec:
     - "../../base/infrastructure/_components/csi/trident-qnap"
     - "../../base/infrastructure/_components/metallb"
     - "../../base/infrastructure/_components/nvidia-device-plugin"
-    - "../../base/infrastructure/_components/keycloak"
     - "../../base/infrastructure/_components/cnpg"
