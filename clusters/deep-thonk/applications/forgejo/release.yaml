@@ -1,0 +1,53 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: forgejo
+  namespace: forgejo
+spec:
+  interval: 10m
+  chartRef:
+    kind: OCIRepository
+    name: forgejo-helm
+  values:
+    global:
+      storageClass: qnap-iscsi
+      hostAliases:
+        - ip: 192.168.1.10
+          hostnames:
+            - forgejo.deep-thonk.com
+    persistence:
+      size: 2Gi
+    gitea:
+      config:
+        server:
+          PROTOCOL: https
+          DOMAIN: forgejo.deep-thonk.com
+          ROOT_URL: https://forgejo.deep-thonk.com/
+          LOCAL_ROOT_URL: https://forgejo.deep-thonk.com/
+          CERT_FILE: /certs/tls.crt
+          KEY_FILE: /certs/tls.key
+          HTTP_PORT: 3000
+      readinessProbe:
+        httpGet:
+          scheme: HTTPS
+    extraVolumes:
+      - name: forgejo-tls
+        secret:
+          secretName: forgejo-tls
+    extraContainerVolumeMounts:
+      - name: forgejo-tls
+        mountPath: /certs
+        readOnly: true
+    service:
+      http:
+        type: LoadBalancer
+        loadBalancerIP: 192.168.1.10
+        port: 443
+        annotations:
+          metallb.io/allow-shared-ip: forgejo
+      ssh:
+        type: LoadBalancer
+        loadBalancerIP: 192.168.1.10
+        annotations:
+          metallb.io/allow-shared-ip: forgejo
