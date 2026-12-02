@@ -28,6 +28,28 @@ spec:
           CERT_FILE: /certs/tls.crt
           KEY_FILE: /certs/tls.key
           HTTP_PORT: 3000
+        service:
+          DISABLE_REGISTRATION: false
+          ALLOW_ONLY_EXTERNAL_REGISTRATION: true
+          SHOW_REGISTRATION_BUTTON: false
+        oauth2_client:
+          ENABLE_AUTO_REGISTRATION: true
+          USERNAME: email
+          OPENID_CONNECT_SCOPES: "openid profile email groups"
+      oauth:
+        - name: deep-thonk-oidc
+          provider: openidConnect
+          key: 3fGE4NVnTZZz5vhk5hOgHPbreXOyVMYw
+          secret: ""
+          autoDiscoverUrl: >-
+            https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/.well-known/openid-configuration
+      metrics:
+        enabled: true
+      podAnnotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: "/metrics"
+        prometheus.io/scheme: "https"
       readinessProbe:
         httpGet:
           scheme: HTTPS
