@@ -9,4 +9,4 @@ spec:
   # yamllint disable-line rule:line-length
   url: https://github.com/ultimaterex/forgejo-runner-k8s
   ref:
-    commit: a86d54c
+    commit: a86d54caa01dd59b6e28b4849528a468591a2006
