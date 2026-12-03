@@ -1,0 +1,12 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: forgejo-runner-k8s
+  namespace: forgejo
+spec:
+  interval: 1m0s
+  # yamllint disable-line rule:line-length
+  url: https://github.com/ultimaterex/forgejo-runner-k8s
+  ref:
+    commit: a86d54c
