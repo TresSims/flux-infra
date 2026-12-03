@@ -43,6 +43,8 @@ spec:
           secret: ""
           autoDiscoverUrl: >-
             https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/.well-known/openid-configuration
+          groupClaimName: groups
+          adminGroup: admins
       metrics:
         enabled: true
       podAnnotations:
