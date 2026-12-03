@@ -20,3 +20,4 @@ spec:
     - "../../base/infrastructure/_components/metallb"
     - "../../base/infrastructure/_components/nvidia-device-plugin"
     - "../../base/infrastructure/_components/cnpg"
+    - "../../base/infrastructure/_components/keda"
