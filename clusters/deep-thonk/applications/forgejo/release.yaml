@@ -17,7 +17,7 @@ spec:
           hostnames:
             - forgejo.deep-thonk.com
     persistence:
-      size: 2Gi
+      size: 20Gi
     gitea:
       config:
         server:
