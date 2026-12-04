@@ -18,3 +18,4 @@ spec:
   values:
     forgejo:
       url: https://forgejo.deep-thonk.com
+    existingSecret: forgejo-runner-secret
