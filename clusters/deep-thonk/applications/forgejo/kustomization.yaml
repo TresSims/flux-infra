@@ -8,4 +8,5 @@ resources:
   - release.yaml
   - runner-release.yaml
   - runner-source.yaml
+  - secret-store.yaml
   - source.yaml
