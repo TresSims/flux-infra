@@ -6,8 +6,7 @@ metadata:
   namespace: ollama
 spec:
   parentRefs:
-    - name: traefik
-      namespace: traefik
+    - name: ollama
       sectionName: https
   hostnames:
     - ollama.k8s.deep-thonk.com
