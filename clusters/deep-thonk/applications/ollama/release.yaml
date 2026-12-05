@@ -6,6 +6,8 @@ metadata:
   namespace: ollama
 spec:
   interval: 10m
+  # First start downloads the image and models, which can take a long time.
+  timeout: 30m
   chart:
     spec:
       chart: ollama
