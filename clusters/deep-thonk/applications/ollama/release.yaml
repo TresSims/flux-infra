@@ -1,0 +1,61 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ollama
+  namespace: ollama
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: ollama
+      version: "1.96.0"
+      sourceRef:
+        kind: HelmRepository
+        name: ollama
+        namespace: ollama
+      interval: 10m
+  values:
+    runtimeClassName: nvidia
+    # RTX 2060 (6GB). Sized for 7-8B models at 4-bit quantization.
+    nodeSelector:
+      kubernetes.io/hostname: kube-01
+    ollama:
+      gpu:
+        enabled: true
+        type: nvidia
+        number: 1
+      # Models to pull at startup. Edit this list to change what is available.
+      models:
+        pull:
+          - llama3.1:8b
+          - qwen2.5-coder:7b
+        run:
+          - llama3.1:8b
+    # Ollama settings, see https://docs.ollama.com/faq
+    extraEnv:
+      - name: OLLAMA_KEEP_ALIVE
+        value: 15m
+      - name: OLLAMA_MAX_LOADED_MODELS
+        value: "1"
+      - name: OLLAMA_NUM_PARALLEL
+        value: "1"
+      - name: OLLAMA_FLASH_ATTENTION
+        value: "1"
+      - name: OLLAMA_KV_CACHE_TYPE
+        value: q8_0
+    # Model storage is RWO, so the old pod must release it first.
+    updateStrategy:
+      type: Recreate
+    persistentVolume:
+      enabled: true
+      size: 100Gi
+      storageClass: qnap-iscsi
+      accessModes:
+        - ReadWriteOnce
+    # Ollama has no authentication, so it is only exposed inside the cluster.
+    service:
+      type: ClusterIP
+      port: 11434
+    ingress:
+      enabled: false
