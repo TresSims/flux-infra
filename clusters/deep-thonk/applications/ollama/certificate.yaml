@@ -2,8 +2,8 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: k8s-deep-thonk-wildcard
-  namespace: traefik
+  name: ollama-tls
+  namespace: ollama
 spec:
   secretName: ollama-tls
   issuerRef:
