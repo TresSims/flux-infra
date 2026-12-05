@@ -5,7 +5,6 @@ resources:
   - forgejo
   - jellyfin
   - o11y
-  - ollama
   - openbao
   - tailscale
   - technitium
