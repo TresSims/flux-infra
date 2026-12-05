@@ -36,6 +36,8 @@ spec:
           - llama3.1:8b
     # Ollama settings, see https://docs.ollama.com/faq
     extraEnv:
+      - name: OLLAMA_CONTEXT_LENGTH
+        value: "16384"
       - name: OLLAMA_KEEP_ALIVE
         value: 15m
       - name: OLLAMA_MAX_LOADED_MODELS
