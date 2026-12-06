@@ -1,0 +1,110 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: wekan
+  namespace: wekan
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: wekan
+      version: "13.46.0"
+      sourceRef:
+        kind: HelmRepository
+        name: wekan-helm
+        namespace: wekan
+      interval: 10m
+  values:
+    replicaCount: 1
+
+    # Wekan does not implement PKCE, so it cannot use an OpenBao public client
+    # like Forgejo. This is a dedicated confidential client; its credentials
+    # are synced from OpenBao by the ExternalSecret in this directory.
+    secretManaged: false
+    extraEnvFrom: |
+      - secretRef:
+          name: wekan-oidc-client
+
+    env:
+      - name: OAUTH2_ENABLED
+        value: "true"
+      - name: OAUTH2_LOGIN_STYLE
+        value: "redirect"
+      - name: OAUTH2_SERVER_URL
+        value: "https://openbao.k8s.deep-thonk.com"
+      - name: OAUTH2_AUTH_ENDPOINT
+        value: "/v1/identity/oidc/provider/deep-thonk-oidc/authorize"
+      - name: OAUTH2_TOKEN_ENDPOINT
+        value: "/v1/identity/oidc/provider/deep-thonk-oidc/token"
+      - name: OAUTH2_USERINFO_ENDPOINT
+        value: "/v1/identity/oidc/provider/deep-thonk-oidc/userinfo"
+      - name: OAUTH2_REQUEST_PERMISSIONS
+        value: "openid profile email groups"
+      - name: OAUTH2_ID_MAP
+        value: "sub"
+      - name: OAUTH2_USERNAME_MAP
+        value: "email"
+      - name: OAUTH2_EMAIL_MAP
+        value: "email"
+      - name: OAUTH2_FULLNAME_MAP
+        value: "username"
+      - name: OAUTH2_AUTO_REGISTRATION
+        value: "true"
+      - name: OAUTH2_ADMIN_GROUPS
+        value: "admins"
+
+    # /data is a ReadWriteOnce iSCSI volume. Recreate prevents the new pod
+    # from starting while the old one still holds the volume.
+    updateStrategy:
+      type: Recreate
+
+    # The chart defaults to an HPA that can scale to 16, which is wrong for
+    # a single-node homelab backed by one RWO volume.
+    autoscaling:
+      enabled: false
+
+    # Keep the 2Gi memory limit: the chart notes 1Gi caused crash loops.
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+
+    # Attachments, avatars, and Admin Panel backups.
+    sharedDataFolder:
+      enabled: true
+      path: /data
+      accessMode: ReadWriteOnce
+      storageClass: qnap-iscsi
+      resources:
+        requests:
+          storage: 10Gi
+
+    # Bundled FerretDB (SQLite). No external DB or credentials needed.
+    ferretdb:
+      enabled: true
+      storage:
+        size: 8Gi
+        accessMode: ReadWriteOnce
+        storageClassName: qnap-iscsi
+
+    # root_url is what the Deployment actually passes to WeKan.
+    endpoint: wekan.k8s.deep-thonk.com
+    root_url: https://wekan.k8s.deep-thonk.com
+
+    ingress:
+      enabled: true
+      className: traefik
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-prod
+      path: /
+      pathtype: Prefix
+      hosts:
+        - wekan.k8s.deep-thonk.com
+      tls:
+        - secretName: wekan-tls
+          hosts:
+            - wekan.k8s.deep-thonk.com
