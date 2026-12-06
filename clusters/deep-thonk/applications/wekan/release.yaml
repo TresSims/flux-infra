@@ -33,8 +33,11 @@ spec:
         value: "redirect"
       - name: OAUTH2_SERVER_URL
         value: "https://openbao.k8s.deep-thonk.com"
+      # The browser-facing authorize endpoint is served by the UI, which
+      # logs the user in first. The /v1 API path requires a token and
+      # returns "permission denied" to an anonymous browser.
       - name: OAUTH2_AUTH_ENDPOINT
-        value: "/v1/identity/oidc/provider/deep-thonk-oidc/authorize"
+        value: "/ui/vault/identity/oidc/provider/deep-thonk-oidc/authorize"
       - name: OAUTH2_TOKEN_ENDPOINT
         value: "/v1/identity/oidc/provider/deep-thonk-oidc/token"
       - name: OAUTH2_USERINFO_ENDPOINT
