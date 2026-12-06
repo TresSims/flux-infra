@@ -1,0 +1,11 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: spegel
+  namespace: spegel
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: spegel-helm
+  interval: 10m

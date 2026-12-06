@@ -1,0 +1,14 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: spegel-helm
+  namespace: spegel
+spec:
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  interval: 1m0s
+  url: oci://ghcr.io/spegel-org/helm-charts/spegel
+  ref:
+    tag: "0.8.2"

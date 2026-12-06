@@ -8,5 +8,6 @@ resources:
   - kube-state-metrics
   - metrics-server
   - node-exporter
+  - spegel
   - tetragon
   - traefik
