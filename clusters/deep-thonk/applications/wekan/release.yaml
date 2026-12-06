@@ -1,0 +1,17 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: wekan
+  namespace: wekan
+spec:
+  interval: 10m
+  chart:
+    spec: 
+      chart: wekan
+      version: 
+      sourceRef:
+        kind: HelmRepository
+        name:: wekan-helm
+        namespace: wekan
+      inteerval: 10m
