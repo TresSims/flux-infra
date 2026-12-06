@@ -58,6 +58,7 @@ spec:
     # from starting while the old one still holds the volume.
     updateStrategy:
       type: Recreate
+      rollingUpdate: null
 
     # The chart defaults to an HPA that can scale to 16, which is wrong for
     # a single-node homelab backed by one RWO volume.
