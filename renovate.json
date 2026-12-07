@@ -25,6 +25,7 @@
         "jellyfin": "https://jellyfin.github.io/jellyfin-helm",
         "victoria-metrics-helm": "https://victoriametrics.github.io/helm-charts",
         "grafana-helm": "https://grafana.github.io/helm-charts",
+        "grafana-community-helm": "https://grafana-community.github.io/helm-charts",
         "tailscale-helm": "https://pkgs.tailscale.com/helmcharts",
         "wekan-helm": "https://wekan.github.io/charts"
       }
