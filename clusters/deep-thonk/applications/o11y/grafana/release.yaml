@@ -16,6 +16,29 @@ spec:
         namespace: o11y
       interval: 10m
   values:
+    grafana.ini:
+      server:
+        root_url: https://grafana.k8s.deep-thonk.com
+      auth.generic_oauth:
+        enabled: true
+        name: OpenBao
+        allow_sign_up: true
+        auto_login: false
+        client_id: 3fGE4NVnTZZz5vhk5hOgHPbreXOyVMYw
+        scopes: openid profile email groups
+        auth_url: >-
+          https://openbao.k8s.deep-thonk.com/ui/vault/identity/oidc/provider/deep-thonk-oidc/authorize
+        token_url: >-
+          https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/token
+        api_url: >-
+          https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/userinfo
+        use_pkce: true
+        login_attribute_path: email
+        name_attribute_path: preferred_username
+        email_attribute_path: email
+        role_attribute_path: >-
+          contains(groups[*], 'admins') && 'GrafanaAdmin' || 'Viewer'
+        allow_assign_grafana_admin: true
     sidecar:
       dashboards:
         enabled: true
