@@ -41,7 +41,18 @@ spec:
       type: ClusterIP
       port: 8000
     ingress:
-      enabled: false
+      enabled: true
+      annotations:
+        cert-manager.io/cluster-issuer: "letsencrypt-prod"
+      hosts:
+        - host: grafana-mcp.k8s.deep-thonk.com
+          paths:
+            - path: /mcp
+              pathType: Prefix
+      tls:
+        - secretName: grafana-mcp-tls
+          hosts:
+            - grafana-mcp.k8s.deep-thonk.com
     resources:
       requests:
         cpu: 50m
