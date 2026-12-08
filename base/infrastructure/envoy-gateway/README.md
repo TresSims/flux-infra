@@ -75,11 +75,13 @@ across all Gateways in the class. Give each application a distinct hostname.
 1. Provision secrets that the new pods need (for example `approle-creds` in
    `mcp-system`) before reconciling the applications.
 2. Reconcile infrastructure so the Gateway API CRDs, Envoy Gateway controller,
-   cert-manager, and the shared `public` Gateway exist.
+   cert-manager, and the shared `public` Gateway exist. On `deep-thonk`,
+   `envoy-public` is pinned to `192.168.1.5`, the address currently held by
+   Traefik, so Traefik must be removed before the Envoy Service can acquire it.
 3. Reconcile applications. Confirm each `*-gateway-tls` Secret is populated by
    cert-manager and each Gateway reports `Accepted=True` and
    `Programmed=True`.
-4. Test the new address with `curl --resolve` before changing DNS. Check
+4. Once `envoy-public` has its address, test it with `curl --resolve` and check
    redirects, sign-in, WebSockets, and Jellyfin streaming.
 5. On `tres-sims-com`, free ports 80/443 from the old host-networked Traefik
    before the Envoy DaemonSet can bind them. Expect a brief interruption while
