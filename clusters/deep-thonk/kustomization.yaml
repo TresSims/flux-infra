@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
   - applications.yaml
   - configuration.yaml
-  - envoy-gateway-class.yaml
+  - envoy-gateway-shared.yaml
   - flux-sync.yaml
   - infrastructure.yaml
   - _cluster-overrides/cilium-cluster-values.yaml

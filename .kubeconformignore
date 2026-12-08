@@ -6,5 +6,9 @@
 
 renovate.json
 
+# Flux post-build substitution is applied before apply; validate the rendered
+# output separately.
+.*envoy-gateway/shared/public.yaml
+
 # QNap trident backend (CRD not supported)
 .*trident/backend.yaml

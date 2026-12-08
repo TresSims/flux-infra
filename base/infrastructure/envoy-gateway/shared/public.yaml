@@ -8,7 +8,7 @@ spec:
   gatewayClassName: envoy
   listeners:
     - name: http
-      hostname: "*.k8s.deep-thonk.com"
+      hostname: "*.${public_domain}"
       port: 80
       protocol: HTTP
       allowedRoutes:
@@ -25,7 +25,7 @@ spec:
     - name: public
       sectionName: http
   hostnames:
-    - "*.k8s.deep-thonk.com"
+    - "*.${public_domain}"
   rules:
     - filters:
         - type: RequestRedirect

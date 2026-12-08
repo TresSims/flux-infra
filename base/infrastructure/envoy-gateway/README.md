@@ -4,13 +4,18 @@ Both clusters use Envoy Gateway as their only public proxy. The HelmRelease here
 installs the controller and its CRDs; the data plane is created from the
 cluster-specific `EnvoyProxy`.
 
-Cluster-specific `EnvoyProxy` and the HTTP-only `public` Gateway live under
-`clusters/<cluster>/configuration/envoy-gateway/`. The `envoy` GatewayClass is
-shared by every cluster and lives in the `class/` directory here; each cluster
-applies it with a small `envoy-gateway-class` Kustomization that depends on
-`infrastructure`, so the CR is applied after Envoy Gateway's CRDs exist. The
-class points at the cluster's `EnvoyProxy`, which must be named `public` in
-`envoy-gateway-system`.
+Cluster-specific `EnvoyProxy` configuration lives under
+`clusters/<cluster>/configuration/envoy-gateway/`. The shared `envoy`
+GatewayClass, the HTTP-only `public` Gateway, and its `https-redirect`
+HTTPRoute live in `shared/` here. Each cluster applies them with a small
+`envoy-gateway-shared` Kustomization that depends on `infrastructure`, so the
+CRs are applied after Envoy Gateway's CRDs exist.
+
+The shared manifests use Flux post-build substitution. Set `public_domain` in
+each cluster's `cluster-substitutions` ConfigMap (for example
+`k8s.deep-thonk.com` or `tres-sims.com`). The listener and redirect route use
+`*.${public_domain}`. The class points at the cluster's `EnvoyProxy`, which
+must be named `public` in `envoy-gateway-system`.
 
 Each application owns its HTTPS Gateway where its routes live, in the
 application's namespace. `mergeGateways: true` on the class-level
