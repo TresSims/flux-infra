@@ -4,8 +4,14 @@ Both clusters use Envoy Gateway as their only public proxy. The HelmRelease here
 installs the controller and its CRDs; the data plane is created from the
 cluster-specific `EnvoyProxy`.
 
-Cluster-specific `GatewayClass`, `EnvoyProxy`, and the HTTP-only `public`
-Gateway live under `clusters/<cluster>/configuration/envoy-gateway/`.
+Cluster-specific `EnvoyProxy` and the HTTP-only `public` Gateway live under
+`clusters/<cluster>/configuration/envoy-gateway/`. The `envoy` GatewayClass is
+shared by every cluster and lives in the `class/` directory here; each cluster
+applies it with a small `envoy-gateway-class` Kustomization that depends on
+`infrastructure`, so the CR is applied after Envoy Gateway's CRDs exist. The
+class points at the cluster's `EnvoyProxy`, which must be named `public` in
+`envoy-gateway-system`.
+
 Each application owns its HTTPS Gateway where its routes live, in the
 application's namespace. `mergeGateways: true` on the class-level
 `EnvoyProxy` makes every Gateway share one Envoy data plane and the

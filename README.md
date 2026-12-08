@@ -47,9 +47,10 @@ maps that are used for building the cluster. It's the root that the FluxInstance
 
 ## Public proxy
 
-Both clusters use Envoy Gateway. Each cluster's
-`configuration/envoy-gateway/` defines an `envoy` GatewayClass, its EnvoyProxy,
-and an HTTP-only `public` Gateway in `envoy-gateway-system` for redirects and
+Both clusters use Envoy Gateway. The shared `envoy` GatewayClass lives in
+`base/infrastructure/envoy-gateway/class/`; each cluster's
+`configuration/envoy-gateway/` defines its `EnvoyProxy` and an HTTP-only
+`public` Gateway in `envoy-gateway-system` for redirects and
 certificate challenges. Each application owns its HTTPS Gateway and HTTPRoute
 in its own namespace, keeping its original hostname. Gateways are annotated
 with `cert-manager.io/cluster-issuer`, so cert-manager creates the Certificate
