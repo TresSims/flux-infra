@@ -49,7 +49,8 @@ maps that are used for building the cluster. It's the root that the FluxInstance
 
 Both clusters use Envoy Gateway. The shared `envoy` GatewayClass, HTTP-only
 `public` Gateway, and redirect route live in
-`base/infrastructure/envoy-gateway/shared/` and use Flux post-build
+`base/infrastructure/envoy-gateway/shared/`, are included as a kustomize
+component by each cluster's configuration, and use Flux post-build
 substitution for the cluster's public hostname. Each cluster's
 `configuration/envoy-gateway/` defines only its `EnvoyProxy`. Each application owns its HTTPS Gateway and HTTPRoute
 in its own namespace, keeping its original hostname. Gateways are annotated

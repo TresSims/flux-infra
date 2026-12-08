@@ -7,9 +7,9 @@ cluster-specific `EnvoyProxy`.
 Cluster-specific `EnvoyProxy` configuration lives under
 `clusters/<cluster>/configuration/envoy-gateway/`. The shared `envoy`
 GatewayClass, the HTTP-only `public` Gateway, and its `https-redirect`
-HTTPRoute live in `shared/` here. Each cluster applies them with a small
-`envoy-gateway-shared` Kustomization that depends on `infrastructure`, so the
-CRs are applied after Envoy Gateway's CRDs exist.
+HTTPRoute live in `shared/` here. Each cluster includes them as a kustomize
+component in its `configuration/kustomization.yaml`, which depends on
+`infrastructure`, so the CRs are applied after Envoy Gateway's CRDs exist.
 
 The shared manifests use Flux post-build substitution. Set `public_domain` in
 each cluster's `cluster-substitutions` ConfigMap (for example

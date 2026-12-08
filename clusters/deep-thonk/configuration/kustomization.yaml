@@ -6,3 +6,5 @@ resources:
   - envoy-gateway
   - metallb
   - trident
+components:
+  - ../../../base/infrastructure/envoy-gateway/shared

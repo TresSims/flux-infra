@@ -12,6 +12,9 @@ spec:
   path: "./clusters/deep-thonk/configuration"
   prune: true
   timeout: 1m
+  postBuild:
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-substitutions
   dependsOn:
     - name: infrastructure
-    - name: envoy-gateway-shared
