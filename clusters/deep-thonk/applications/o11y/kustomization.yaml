@@ -7,6 +7,5 @@ resources:
   - external-secrets.yaml
   - namespace.yaml
   - grafana
-  - grafana-mcp
   - alloy
   - victoria-metrics

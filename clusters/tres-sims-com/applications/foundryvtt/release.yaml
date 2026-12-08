@@ -19,9 +19,4 @@ spec:
           name: foundryvtt-creds
 
     ingress:
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-      tls:
-        - hosts:
-            - tabletop.tres-sims.com
-          secretName: foundry.tls
+      enabled: false

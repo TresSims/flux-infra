@@ -33,7 +33,7 @@ Contains shared infrastructure concepts. And some non-shared but might-be-shared
 - metrics-server: Used for VPA/HPA etc.
 - node-exporter: Linux metrics
 - tetragon: siem/security monitroing
-- traefik: Cluster ingress/proxy
+- envoy-gateway: Shared Gateway API controller and CRDs
 
 ### Cluster Directory
 _./clusters/${cluster}_

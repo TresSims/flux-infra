@@ -4,10 +4,10 @@ kind: Kustomization
 resources:
   - cert-manager
   - cilium
+  - envoy-gateway
   - external-secrets
   - kube-state-metrics
   - metrics-server
   - node-exporter
   - spegel
   - tetragon
-  - traefik

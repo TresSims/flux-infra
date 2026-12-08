@@ -1,0 +1,27 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-mcp
+  namespace: mcp-system
+spec:
+  interval: 10m
+  chartRef:
+    kind: OCIRepository
+    name: flux-mcp
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    fullnameOverride: flux-mcp
+    transport: http
+    readonly: true
+    rbac:
+      create: false
+    serviceAccount:
+      name: flux-mcp
+    networkPolicy:
+      create: false

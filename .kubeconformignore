@@ -6,5 +6,7 @@
 
 renovate.json
 
+.*envoy-gateway/shared/public.yaml
+
 # QNap trident backend (CRD not supported)
 .*trident/backend.yaml

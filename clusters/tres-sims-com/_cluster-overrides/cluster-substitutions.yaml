@@ -6,3 +6,4 @@ metadata:
   namespace: flux-system
 data:
   cluster: tres-sims-com
+  public_domain: tres-sims.com

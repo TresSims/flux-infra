@@ -100,15 +100,4 @@ spec:
     root_url: https://wekan.k8s.deep-thonk.com
 
     ingress:
-      enabled: true
-      className: traefik
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-      path: /
-      pathtype: Prefix
-      hosts:
-        - wekan.k8s.deep-thonk.com
-      tls:
-        - secretName: wekan-tls
-          hosts:
-            - wekan.k8s.deep-thonk.com
+      enabled: false

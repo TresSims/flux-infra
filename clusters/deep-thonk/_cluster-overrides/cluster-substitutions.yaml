@@ -6,3 +6,4 @@ metadata:
   namespace: flux-system
 data:
   cluster: deep-thonk
+  public_domain: k8s.deep-thonk.com

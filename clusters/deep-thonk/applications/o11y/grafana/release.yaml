@@ -50,15 +50,19 @@ spec:
         provider:
           foldersFromFilesStructure: true
     ingress:
-      enabled: true
-      annotations:
-        cert-manager.io/cluster-issuer: "letsencrypt-prod"
-      hosts:
-        - grafana.k8s.deep-thonk.com
-      tls:
-        - secretName: grafana-tls
-          hosts:
-            - grafana.k8s.deep-thonk.com
+      enabled: false
+    route:
+      main:
+        enabled: true
+        parentRefs:
+          - name: grafana
+            sectionName: https
+        hostnames:
+          - grafana.k8s.deep-thonk.com
+        matches:
+          - path:
+              type: PathPrefix
+              value: /
     persistence:
       type: pvc
       enabled: true

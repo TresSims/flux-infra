@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - forgejo
   - jellyfin
+  - mcp-system
   - o11y
   - openbao
   - tailscale

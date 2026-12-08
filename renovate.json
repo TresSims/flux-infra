@@ -21,7 +21,6 @@
         "external-secrets-helm": "https://charts.external-secrets.io",
         "metrics-server-helm": "https://kubernetes-sigs.github.io/metrics-server",
         "tetragon-helm": "https://helm.cilium.io/",
-        "traefik-helm": "https://traefik.github.io/charts",
         "jellyfin": "https://jellyfin.github.io/jellyfin-helm",
         "victoria-metrics-helm": "https://victoriametrics.github.io/helm-charts",
         "grafana-helm": "https://grafana.github.io/helm-charts",

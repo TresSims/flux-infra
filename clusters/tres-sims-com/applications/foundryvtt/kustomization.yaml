@@ -7,3 +7,5 @@ resources:
   - foundryvtt-creds.yaml
   - source.yaml
   - release.yaml
+  - gateway.yaml
+  - route.yaml

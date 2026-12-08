@@ -12,8 +12,12 @@ spec:
       name: letsencrypt-staging
     solvers:
       - http01:
-          ingress:
-            ingressClassName: traefik
+          gatewayHTTPRoute:
+            parentRefs:
+              - name: public
+                namespace: envoy-gateway-system
+                kind: Gateway
+                sectionName: http
 ---
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
@@ -28,5 +32,9 @@ spec:
       name: letsencrypt-prod
     solvers:
       - http01:
-          ingress:
-            ingressClassName: traefik
+          gatewayHTTPRoute:
+            parentRefs:
+              - name: public
+                namespace: envoy-gateway-system
+                kind: Gateway
+                sectionName: http

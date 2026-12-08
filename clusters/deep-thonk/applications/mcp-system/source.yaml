@@ -1,0 +1,9 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: grafana-community-helm
+  namespace: mcp-system
+spec:
+  interval: 1m0s
+  url: https://grafana-community.github.io/helm-charts
