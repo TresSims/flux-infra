@@ -3,11 +3,12 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: grafana-mcp
-  namespace: o11y
+  namespace: mcp-system
 spec:
   interval: 10m
   dependsOn:
     - name: grafana
+      namespace: o11y
   chart:
     spec:
       chart: grafana-mcp
@@ -15,7 +16,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: grafana-community-helm
-        namespace: o11y
+        namespace: mcp-system
       interval: 10m
   install:
     remediation:
@@ -41,18 +42,28 @@ spec:
       type: ClusterIP
       port: 8000
     ingress:
-      enabled: true
-      annotations:
-        cert-manager.io/cluster-issuer: "letsencrypt-prod"
-      hosts:
-        - host: grafana-mcp.k8s.deep-thonk.com
-          paths:
-            - path: /mcp
-              pathType: Prefix
-      tls:
-        - secretName: grafana-mcp-tls
-          hosts:
-            - grafana-mcp.k8s.deep-thonk.com
+      enabled: false
+    route:
+      main:
+        enabled: true
+        parentRefs:
+          - name: mcp
+            sectionName: https
+        hostnames:
+          - mcp.k8s.deep-thonk.com
+        matches:
+          - path:
+              type: PathPrefix
+              value: /grafana/mcp
+        filters:
+          - type: URLRewrite
+            urlRewrite:
+              path:
+                type: ReplacePrefixMatch
+                replacePrefixMatch: /mcp
+        timeouts:
+          request: 0s
+          backendRequest: 0s
     resources:
       requests:
         cpu: 50m

@@ -23,19 +23,7 @@ spec:
       limits:
         nvidia.com/gpu: 1
     ingress:
-      enabled: true
-      className: traefik
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-      hosts:
-        - host: jellyfin.k8s.deep-thonk.com
-          paths:
-            - path: /
-              pathType: Prefix
-      tls:
-        - hosts:
-            - jellyfin.k8s.deep-thonk.com
-          secretName: jellyfin.tls
+      enabled: false
     volumes:
       - name: jellyfin-movies
         persistentVolumeClaim:

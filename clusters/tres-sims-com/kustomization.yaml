@@ -7,5 +7,4 @@ resources:
   - flux-sync.yaml
   - infrastructure.yaml
   - _cluster-overrides/cilium-cluster-values.yaml
-  - _cluster-overrides/traefik-cluster-values.yaml
   - _cluster-overrides/cluster-substitutions.yaml

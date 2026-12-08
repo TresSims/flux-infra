@@ -40,15 +40,19 @@ spec:
             path = "/openbao/data/pebbledb"
           }
       ingress:
-        enabled: true
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-prod"
-        hosts:
-          - host: openbao.k8s.deep-thonk.com
-        tls:
-          - secretName: openbao-tls
-            hosts:
-              - openbao.k8s.deep-thonk.com
+        enabled: false
+      gateway:
+        httpRoute:
+          enabled: true
+          hosts:
+            - openbao.k8s.deep-thonk.com
+          parentRefs:
+            - name: openbao
+              sectionName: https
+          matches:
+            path:
+              type: PathPrefix
+              value: /
     ui:
       enabled: true
       serviceType: "ClusterIP"

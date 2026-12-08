@@ -33,7 +33,7 @@ Contains shared infrastructure concepts. And some non-shared but might-be-shared
 - metrics-server: Used for VPA/HPA etc.
 - node-exporter: Linux metrics
 - tetragon: siem/security monitroing
-- traefik: Cluster ingress/proxy
+- envoy-gateway: Shared Gateway API controller and CRDs
 
 ### Cluster Directory
 _./clusters/${cluster}_
@@ -44,6 +44,32 @@ maps that are used for building the cluster. It's the root that the FluxInstance
 - _cluster-overrides: config maps that container cluster specific overrides
 - applications: cluster specific deployments
 - configuration: Implemntation of CRDs deployed by infrastructure
+
+## Public proxy
+
+Both clusters use Envoy Gateway. Each cluster's
+`configuration/envoy-gateway/` defines an `envoy` GatewayClass, its EnvoyProxy,
+and an HTTP-only `public` Gateway in `envoy-gateway-system` for redirects and
+certificate challenges. Each application owns its HTTPS Gateway and HTTPRoute
+in its own namespace, keeping its original hostname. Gateways are annotated
+with `cert-manager.io/cluster-issuer`, so cert-manager creates the Certificate
+and Secret from each listener hostname. Routes use the Helm chart's built-in
+Gateway API support where it can express them. `mergeGateways: true` shares
+one Envoy data plane across the class. cert-manager's more-specific HTTP-01
+challenge routes take precedence over the shared HTTP redirect.
+
+- `deep-thonk`: the `envoy-public` LoadBalancer fronts Grafana, OpenBao,
+  Jellyfin, Wekan, and MCP. cert-manager issues DNS-01 certificates from the
+  Gateway annotations.
+- `tres-sims-com`: a host-networked Envoy DaemonSet serves ports 80/443
+  directly, preserving the previous node-facing topology for Foundry VTT.
+  Certificate issuance uses the Gateway HTTP-01 solver.
+- Alloy's Tailscale-only Ingress is deliberately retained for
+  `alloy.taile812.ts.net`. It is not handled by the public proxy.
+- Forgejo's existing direct TLS/SSH LoadBalancer services are unchanged.
+
+See [the cutover guide](base/infrastructure/envoy-gateway/README.md) before
+reconciling this migration.
 
 ## Contributing
 

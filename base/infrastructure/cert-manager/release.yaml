@@ -5,11 +5,17 @@ metadata:
   name: cert-manager
   namespace: cert-manager
 spec:
+  dependsOn:
+    - name: envoy-gateway
+      namespace: envoy-gateway-system
   chartRef:
     kind: OCIRepository
     name: cert-manager-helm
   interval: 10m
   values:
+    config:
+      gatewayAPI:
+        enabled: true
     crds:
       enabled: true
     extraArgs:
