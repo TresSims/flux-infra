@@ -7,6 +7,6 @@ resources:
   - mcp-system
   - o11y
   - openbao
+  - openproject
   - tailscale
   - technitium
-  - wekan

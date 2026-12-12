@@ -2,8 +2,8 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
-  name: wekan-helm
-  namespace: wekan
+  name: openproject-helm
+  namespace: openproject
 spec:
   interval: 1m0s
-  url: https://wekan.github.io/charts
+  url: https://charts.openproject.org

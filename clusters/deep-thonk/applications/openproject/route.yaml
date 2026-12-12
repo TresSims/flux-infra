@@ -2,21 +2,21 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: wekan
-  namespace: wekan
+  name: openproject
+  namespace: openproject
 spec:
   parentRefs:
-    - name: wekan
+    - name: openproject
       sectionName: https
   hostnames:
-    - wekan.k8s.deep-thonk.com
+    - openproject.k8s.deep-thonk.com
   rules:
     - matches:
         - path:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: wekan
+        - name: openproject
           port: 8080
       timeouts:
         request: 0s
