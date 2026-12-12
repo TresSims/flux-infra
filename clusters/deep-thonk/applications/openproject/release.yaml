@@ -16,6 +16,12 @@ spec:
         namespace: openproject
       interval: 10m
   values:
+    # The assets PVC and the PostgreSQL PVC are ReadWriteOnce and Trident
+    # PVs carry no node affinity, so the scheduler can split pods across
+    # nodes and the second node hangs mounting the same LUN. Pin every
+    # pod in the release to kube-01.
+    nodeSelector:
+      kubernetes.io/hostname: kube-01
     ingress:
       enabled: false
     replicaCount: 1
