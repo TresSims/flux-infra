@@ -58,3 +58,8 @@ spec:
         attribute_map:
           login: email
           email: email
+    # OpenProject only marks a provider available when issuer is set;
+    # the chart has no dedicated value for it.
+    environment:
+      OPENPROJECT_OPENID__CONNECT_DEEPTHONK_ISSUER: >-
+        https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc
