@@ -26,4 +26,4 @@ data:
           - nfsvers=4.1
         parameters:
           server: 192.168.1.23
-          share: /share/kubernetes
+          share: /kubernetes
