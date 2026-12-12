@@ -17,21 +17,18 @@ spec:
         namespace: openproject
       interval: 10m
   values:
-    # The assets PVC and the PostgreSQL PVC are ReadWriteOnce and Trident
-    # PVs carry no node affinity, so the scheduler can split pods across
-    # nodes and the second node hangs mounting the same LUN. Pin every
-    # pod in the release to kube-01.
-    nodeSelector:
-      kubernetes.io/hostname: kube-01
     ingress:
       enabled: false
     replicaCount: 1
+    # Assets are shared by web/worker/cron/seeder pods that the scheduler
+    # may spread across nodes, so they live on the RWX NFS class. (The
+    # PostgreSQL PVC below stays RWO on iSCSI: single pod, moves fine.)
     persistence:
       enabled: true
       accessModes:
-        - ReadWriteOnce
+        - ReadWriteMany
       size: 10Gi
-      storageClassName: qnap-iscsi
+      storageClassName: qnap-nfs
 
     postgresql:
       bundled: true
