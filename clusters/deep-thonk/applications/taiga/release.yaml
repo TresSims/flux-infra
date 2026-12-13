@@ -1,0 +1,95 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: taiga
+  namespace: taiga
+spec:
+  interval: 10m
+  # The first backend start runs every database migration.
+  timeout: 30m
+  chart:
+    spec:
+      chart: taiga
+      version: "2026.11.9"
+      sourceRef:
+        kind: HelmRepository
+        name: taiga-helm
+        namespace: taiga
+      interval: 10m
+  values:
+    global:
+      domain: taiga.k8s.deep-thonk.com
+      scheme: https
+      websocketsScheme: wss
+
+      oidc:
+        enabled: true
+        issuer: >-
+          https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc
+        # Credentials come from the ExternalSecret in this directory.
+        existingSecret: taiga-oidc-client
+        secretKeys:
+          clientId: oidc-client-id
+          clientSecret: oidc-client-secret
+        # OpenBao does not follow the Keycloak endpoint layout.
+        endpoints:
+          authorization: >-
+            https://openbao.k8s.deep-thonk.com/ui/vault/identity/oidc/provider/deep-thonk-oidc/authorize
+          token: >-
+            https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/token
+          userinfo: >-
+            https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/userinfo
+          jwks: >-
+            https://openbao.k8s.deep-thonk.com/v1/identity/oidc/provider/deep-thonk-oidc/.well-known/keys
+        frontend:
+          buttonText: Login with OpenBao
+          enableDefaultLogin: true
+        # TLS terminates at the Envoy Gateway.
+        backend:
+          useXForwardedHost: true
+
+      # Attachments and exports are shared by the backend, workers and
+      # gateway, which the scheduler may spread across nodes.
+      persistence:
+        media:
+          enabled: true
+          storageClass: qnap-nfs
+          accessMode: ReadWriteMany
+          size: 10Gi
+
+    # Use the bundled PostgreSQL and RabbitMQ brokers.
+    externalDatabase:
+      enabled: false
+
+    db:
+      enabled: true
+      persistence:
+        size: 8Gi
+        storageClass: qnap-iscsi
+
+    asyncRabbitmq:
+      persistence:
+        storageClass: qnap-iscsi
+
+    eventsRabbitmq:
+      persistence:
+        storageClass: qnap-iscsi
+
+    backend:
+      # OpenBao exposes preferred_username, email and sub, not the
+      # nickname claim the plugin reads by default.
+      extraEnv:
+        - name: OIDC_CLAIM_USERNAME
+          value: preferred_username
+        - name: OIDC_CLAIM_EMAIL
+          value: email
+        - name: OIDC_CLAIM_FULLNAME
+          value: preferred_username
+        - name: OIDC_CLAIM_AUTHDATA
+          value: sub
+
+    ingress:
+      enabled: false
+    httpRoute:
+      enabled: false

@@ -8,5 +8,5 @@ resources:
   - o11y
   - openbao
   - tailscale
+  - taiga
   - technitium
-  - wekan
