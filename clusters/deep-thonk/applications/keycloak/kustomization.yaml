@@ -5,3 +5,7 @@ namespace: keycloak
 resources:
   - namespace.yaml
   - github.com/keycloak/keycloak-k8s-resources/kubernetes?ref=26.8.4
+  - database.yaml
+  - keycloak.yaml
+  - gateway.yaml
+  - route.yaml

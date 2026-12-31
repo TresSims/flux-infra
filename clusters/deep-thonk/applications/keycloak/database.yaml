@@ -1,0 +1,15 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: keycloak-db
+  namespace: keycloak
+spec:
+  instances: 1
+  storage:
+    storageClass: qnap-iscsi
+    size: 8Gi
+  bootstrap:
+    initdb:
+      database: keycloak
+      owner: keycloak
